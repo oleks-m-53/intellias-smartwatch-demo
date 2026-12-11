@@ -1,0 +1,9 @@
+# Ticket store: BMAD v7's GitHub Issues store. Written by `aikit install` when absent; commit this file.
+# Everything not set here comes from the starter in the bmad-agent-po skill (config/github-ticketing.toml).
+
+[tickets]
+store = "github"
+repo = ""   # OWNER/REPO; empty = the repository of this checkout (origin)
+
+[tickets.types]
+initiative = ""   # one repository, one initiative: no milestone is created
