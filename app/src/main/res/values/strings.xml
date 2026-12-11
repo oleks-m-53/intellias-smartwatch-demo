@@ -12,4 +12,14 @@
     <string name="face_bad_description">Bad</string>
 
     <string name="confirmation">Thanks. Drink more water today.</string>
+
+    <!-- Result screen: %1$s is the face emoji, %2$s its description. -->
+    <string name="saved_answer">%1$s %2$s</string>
+    <string name="change">Change</string>
+
+    <string name="metrics_title">Today</string>
+    <string name="metric_steps_label">Steps</string>
+    <string name="metric_steps_value">%1$,d</string>
+    <string name="metric_heart_rate_label">Heart rate</string>
+    <string name="metric_heart_rate_value">%1$d bpm</string>
 </resources>

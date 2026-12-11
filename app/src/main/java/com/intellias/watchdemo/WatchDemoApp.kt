@@ -2,7 +2,6 @@ package com.intellias.watchdemo
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -17,17 +16,29 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
+import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.AppScaffold
+import androidx.wear.compose.material3.Button
+import androidx.wear.compose.material3.ButtonDefaults
+import androidx.wear.compose.material3.Card
+import androidx.wear.compose.material3.CardDefaults
 import androidx.wear.compose.material3.FilledTonalIconButton
+import androidx.wear.compose.material3.ListHeader
+import androidx.wear.compose.material3.ListHeaderDefaults
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
+import androidx.wear.compose.material3.SurfaceTransformation
 import androidx.wear.compose.material3.Text
+import androidx.wear.compose.material3.lazy.rememberTransformationSpec
+import androidx.wear.compose.material3.lazy.transformedHeight
 
 /** One answer option: the emoji face shown on the button and its spoken description. */
 private data class Face(
@@ -43,17 +54,28 @@ private val faces = listOf(
 )
 
 @Composable
-fun WatchDemoApp() {
-    // No answer shows the question; a tapped answer shows the confirmation.
-    // rememberSaveable keeps the answer when the activity is recreated.
-    var answer by rememberSaveable { mutableStateOf<String?>(null) }
+fun WatchDemoApp(store: AnswerStore) {
+    // No answer shows the question; an answer shows the result list.
+    // The initial value comes from the store, kept only when it names a known face, so missing,
+    // unreadable or unknown data falls back to the question. rememberSaveable keeps the current
+    // value when the activity is recreated.
+    var answer by rememberSaveable {
+        mutableStateOf(store.load()?.key?.takeIf { key -> faces.any { it.key == key } })
+    }
+    val face = faces.firstOrNull { it.key == answer }
 
     MaterialTheme {
         AppScaffold {
-            if (answer == null) {
-                QuestionScreen(onAnswer = { answer = it })
+            if (face == null) {
+                QuestionScreen(
+                    onAnswer = {
+                        store.save(it)
+                        answer = it
+                    },
+                )
             } else {
-                ConfirmationScreen()
+                // "Change" only returns to the question; the stored answer stays until a new tap.
+                ResultScreen(face = face, onChange = { answer = null })
             }
         }
     }
@@ -94,20 +116,129 @@ fun QuestionScreen(onAnswer: (String) -> Unit) {
 }
 
 @Composable
-fun ConfirmationScreen() {
-    ScreenScaffold { contentPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(contentPadding),
-            contentAlignment = Alignment.Center,
+private fun ResultScreen(face: Face, onChange: () -> Unit) {
+    // One scrolling list: touch scrolling comes from the list, and rotary (bezel or crown)
+    // scrolling is on by default because AppScaffold and ScreenScaffold share the list state.
+    val listState = rememberTransformingLazyColumnState()
+    val transformationSpec = rememberTransformationSpec()
+
+    ScreenScaffold(scrollState = listState) { contentPadding ->
+        TransformingLazyColumn(
+            state = listState,
+            contentPadding = contentPadding,
         ) {
-            Text(
-                text = stringResource(R.string.confirmation),
-                modifier = Modifier.fillMaxWidth(0.8f),
-                textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.titleMedium,
-            )
+            item {
+                // The saved answer heads the list; ListHeader keeps the first item clear of the
+                // narrow top of the round screen.
+                ListHeader(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .minimumVerticalContentPadding(
+                            top = ListHeaderDefaults.minimumTopListContentPadding,
+                            bottom = 0.dp,
+                        )
+                        .transformedHeight(this, transformationSpec),
+                    transformation = SurfaceTransformation(transformationSpec),
+                ) {
+                    Text(
+                        text = stringResource(
+                            R.string.saved_answer,
+                            stringResource(face.emoji),
+                            stringResource(face.description),
+                        ),
+                        textAlign = TextAlign.Center,
+                        style = MaterialTheme.typography.titleLarge,
+                    )
+                }
+            }
+            item {
+                // A width relative to the list keeps the longer text clear of the round edge
+                // while it scrolls past the narrow top and bottom of the screen.
+                Text(
+                    text = stringResource(R.string.confirmation),
+                    modifier = Modifier
+                        .fillMaxWidth(0.9f)
+                        .transformedHeight(this, transformationSpec)
+                        .graphicsLayer {
+                            with(transformationSpec) { applyContentTransformation(scrollProgress) }
+                        },
+                    textAlign = TextAlign.Center,
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
+            item {
+                Button(
+                    onClick = onChange,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .minimumVerticalContentPadding(
+                            ButtonDefaults.minimumVerticalListContentPadding,
+                        )
+                        .transformedHeight(this, transformationSpec),
+                    transformation = SurfaceTransformation(transformationSpec),
+                    label = {
+                        Text(
+                            text = stringResource(R.string.change),
+                            modifier = Modifier.fillMaxWidth(),
+                            textAlign = TextAlign.Center,
+                        )
+                    },
+                )
+            }
+            item {
+                ListHeader(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .transformedHeight(this, transformationSpec),
+                    transformation = SurfaceTransformation(transformationSpec),
+                ) {
+                    Text(text = stringResource(R.string.metrics_title))
+                }
+            }
+            item {
+                MetricCard(
+                    label = stringResource(R.string.metric_steps_label),
+                    value = stringResource(R.string.metric_steps_value, DemoMetrics.STEPS),
+                    modifier = Modifier
+                        .minimumVerticalContentPadding(
+                            CardDefaults.minimumVerticalListContentPadding,
+                        )
+                        .transformedHeight(this, transformationSpec),
+                    transformation = SurfaceTransformation(transformationSpec),
+                )
+            }
+            item {
+                MetricCard(
+                    label = stringResource(R.string.metric_heart_rate_label),
+                    value = stringResource(
+                        R.string.metric_heart_rate_value,
+                        DemoMetrics.HEART_RATE_BPM,
+                    ),
+                    modifier = Modifier
+                        .minimumVerticalContentPadding(
+                            CardDefaults.minimumVerticalListContentPadding,
+                        )
+                        .transformedHeight(this, transformationSpec),
+                    transformation = SurfaceTransformation(transformationSpec),
+                )
+            }
         }
+    }
+}
+
+/** A metric shown in a non-clickable card, so nothing in the metrics part looks tappable. */
+@Composable
+private fun MetricCard(
+    label: String,
+    value: String,
+    modifier: Modifier,
+    transformation: SurfaceTransformation,
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        transformation = transformation,
+    ) {
+        Text(text = label, style = MaterialTheme.typography.labelMedium)
+        Text(text = value, style = MaterialTheme.typography.titleLarge)
     }
 }
