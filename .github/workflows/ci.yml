@@ -1,0 +1,18 @@
+# Checks every pull request and every push to main: the installed BMAD skills match skills-lock.json.
+# The app itself is not built here on purpose: every APK that goes onto the watch is built on the
+# developer's Mac with its local debug keystore (brief, constraint C8).
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  skills-lock:
+    uses: oleks-m-53/ai-harness-kit/.github/workflows/skills-lock.yml@v0.2.10
+    secrets:
+      kit_token: ${{ secrets.AIKIT_KIT_TOKEN }}
