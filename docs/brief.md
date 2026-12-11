@@ -73,7 +73,7 @@ Opening the app again shows the saved answer with the confirmation and a "Change
 
 ## Public repository rules
 
-This repository is public on purpose as a showcase of the kit. It may contain the app source, this brief, the stories and the timeline. It must not contain the client's name, any person's name, the meeting or engagement context, call transcripts, device serial numbers, IP addresses or pairing codes, or Intellias logo files. Refer to "a client demo" and "the presenter". Every file, commit message, issue and pull request text is checked against this before it is pushed.
+This repository is public on purpose as a showcase of the kit. It may contain the app source, this brief, the stories and the timeline. It must not contain the client's name, any person's name, the meeting or engagement context, call transcripts, device serial numbers, IP addresses or pairing codes, or Intellias logo files. Refer to "a client demo" and "the presenter". The rule covers the client side; the repository owner's own name in commit metadata is public on GitHub anyway and is not covered. Every file, commit message, issue and pull request text is checked against this before it is pushed.
 
 ## Assumptions and unknowns
 
