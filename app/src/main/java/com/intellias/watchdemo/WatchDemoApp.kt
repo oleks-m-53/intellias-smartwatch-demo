@@ -27,9 +27,12 @@ import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
 import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.AppScaffold
 import androidx.wear.compose.material3.Button
+import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.Card
+import androidx.wear.compose.material3.CardDefaults
 import androidx.wear.compose.material3.FilledTonalIconButton
 import androidx.wear.compose.material3.ListHeader
+import androidx.wear.compose.material3.ListHeaderDefaults
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.SurfaceTransformation
@@ -130,6 +133,10 @@ private fun ResultScreen(face: Face, onChange: () -> Unit) {
                 ListHeader(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .minimumVerticalContentPadding(
+                            top = ListHeaderDefaults.minimumTopListContentPadding,
+                            bottom = 0.dp,
+                        )
                         .transformedHeight(this, transformationSpec),
                     transformation = SurfaceTransformation(transformationSpec),
                 ) {
@@ -164,6 +171,9 @@ private fun ResultScreen(face: Face, onChange: () -> Unit) {
                     onClick = onChange,
                     modifier = Modifier
                         .fillMaxWidth()
+                        .minimumVerticalContentPadding(
+                            ButtonDefaults.minimumVerticalListContentPadding,
+                        )
                         .transformedHeight(this, transformationSpec),
                     transformation = SurfaceTransformation(transformationSpec),
                     label = {
@@ -189,7 +199,11 @@ private fun ResultScreen(face: Face, onChange: () -> Unit) {
                 MetricCard(
                     label = stringResource(R.string.metric_steps_label),
                     value = stringResource(R.string.metric_steps_value, DemoMetrics.STEPS),
-                    modifier = Modifier.transformedHeight(this, transformationSpec),
+                    modifier = Modifier
+                        .minimumVerticalContentPadding(
+                            CardDefaults.minimumVerticalListContentPadding,
+                        )
+                        .transformedHeight(this, transformationSpec),
                     transformation = SurfaceTransformation(transformationSpec),
                 )
             }
@@ -200,7 +214,11 @@ private fun ResultScreen(face: Face, onChange: () -> Unit) {
                         R.string.metric_heart_rate_value,
                         DemoMetrics.HEART_RATE_BPM,
                     ),
-                    modifier = Modifier.transformedHeight(this, transformationSpec),
+                    modifier = Modifier
+                        .minimumVerticalContentPadding(
+                            CardDefaults.minimumVerticalListContentPadding,
+                        )
+                        .transformedHeight(this, transformationSpec),
                     transformation = SurfaceTransformation(transformationSpec),
                 )
             }

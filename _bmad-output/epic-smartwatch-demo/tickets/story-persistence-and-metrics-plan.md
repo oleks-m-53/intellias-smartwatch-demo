@@ -8,9 +8,9 @@ baseline_revision: 'e073fb343e18faae165532ac700200eb7e543b5f'
 route: full
 route_source: auto
 risk: medium
-review: ''
-review_source: ''
-lenses_ran: []
+review: quick
+review_source: pinned
+lenses_ran: [quick]
 review_loop_iteration: 0
 context: [docs/brief.md]
 ---
@@ -83,12 +83,23 @@ context: [docs/brief.md]
 - Emulator (Wear OS 6, API 36, 454x454, density 320): fresh install shows the question; cold start `am start -W` TotalTime 431 to 522 ms over seven launches (emulator-indicative only).
 - Matrix results: tap writes `answer` and `answer_date` (`2026-12-11`); force-stop and relaunch shows the answer with Change; after `adb reboot` (uptime 0 min) the same; Change shows the question while prefs keep the old answer; a new tap overwrites the key; touch swipe and `adb shell input rotaryencoder scroll --axis SCROLL,±3` both move the list (screenshots differ before and after; rotary up returns to the top, rotary down to the end). Fallback to the question with the process alive for: garbage file (Android logs `XmlPullParserException` and loads an empty map), `<int name="answer">`, unknown key `great`, date `yesterday`, missing date. A valid answer dated the day before is still shown (owner decision 2).
 - INV-9: nothing clipped at font scale 1.0 and 1.24 (Wear maximum), at the top of the list and at its end; font scale restored to 1.0.
+- Review patch (2026-12-11): `minimumVerticalContentPadding` added to the first header (top only), the Change button and both metric cards, as in the docs Lists sample. Rebuilt and re-verified on the emulator by the build lead: versionCode 2, 0 `uses-permission`; fresh install shows the question; tap writes `good`/`2026-12-11`; force-stop and relaunch shows the answer with Change (cold TotalTime 433 to 483 ms); Change shows the question; re-answer overwrites to `bad`; garbage file and `<int name="answer">` both show the question with the process alive and no crash entries; `adb reboot` (uptime 15 s) then launch shows the saved answer; touch swipe and rotary reach the metrics, both cards inside the circle. Warm reopen after scrolling or after Change (Home, then launcher) recreates the activity on the emulator and shows the saved answer at the top.
 
 ## Plan Change Log
 
 - 2026-12-11 — First emulator run showed the confirmation text clipped by the round edge at the top of the list. Two layout adjustments, both within the plan's intent: (1) the saved answer is the list's first item as a `ListHeader` (with `transformedHeight` and `SurfaceTransformation`), which keeps it clear of the narrow top; (2) the confirmation text uses `fillMaxWidth(0.9f)`, a width relative to the list rather than a fixed size, plus `transformedHeight` and the content transformation through `graphicsLayer`, so it stays inside the circle while it scrolls. The owner may read "Text widths are not fixed" as excluding the 0.9 fraction too; this is the point to check in review.
 
 ## Review Triage Log
+
+Pass 1 (lens: quick), 5 findings: high 0, medium 0, low 2, false 1, maybe-false 1, pre-existing 1.
+
+| # | Finding | Verdict | Route | Evidence |
+|---|---------|---------|-------|----------|
+| 1 | Warm reopen after scrolling to metrics, or after Change, keeps the old list position or the question (REQ-14) | maybe-false | defer | Emulator (Wear OS 6, API 36): scroll to the end then Home, and Change then Home; relaunch from the launcher reports `LaunchState: WARM` (new activity) and shows the saved answer with Change at the top both times. Unverified on the Samsung watch; would be medium if true. Ticket note added on story 3 (reopen check, REQ-24). |
+| 2 | `commit()` result ignored in `AnswerStore.save` | low | reject | A failed commit needs a disk error on a demo watch; the fix adds a branch and an error state, not a direct correction. |
+| 3 | Metrics screenshot mid-scroll; last card cut by the round edge (INV-9) | low | patch | Confirmed at the list end on the emulator: the heart-rate card's lower edge is cut flat. Items lack the docs' `minimumVerticalContentPadding`; patch adds it and retakes the screenshots. The plan already said "as in the docs sample", so a re-derivation would add nothing. |
+| 4 | Confirmation width 0.9f vs "Text widths are not fixed" | false | reject | A fraction of the list width is relative, as story 1's 0.8f was; INV-10 forbids pixel sizes only. Accepted by the build lead. |
+| 5 | Commit author metadata carries a personal name (INV-14) | pre-existing | defer | Every commit since the first has the same author; not caused by this change; raised with the owner. |
 
 ## Design Notes
 
