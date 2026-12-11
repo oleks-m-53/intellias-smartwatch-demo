@@ -2,6 +2,9 @@
 <resources>
     <string name="app_name">Intellias Demo</string>
 
+    <!-- Placeholder brand text above the question until approved assets arrive. -->
+    <string name="brand_header">Intellias</string>
+
     <string name="question">How do you feel today?</string>
 
     <string name="face_good">🙂</string>
