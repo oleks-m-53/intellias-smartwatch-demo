@@ -1,0 +1,41 @@
+# Smartwatch demo: the three stories of the brief's Plan section, in build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Walking skeleton"
+description = "The project builds on the owner's Mac into an installable debug APK whose launcher icon opens the question screen, and a tap on a face shows the confirmation; story 2 builds on these screens. The owner fixes any missing java, adb or SDK setting the environment check reports."
+verify = "On the Wear OS 6 (API 36) emulator, tap the app icon, tap a face, and see the confirmation text."
+covers = ["REQ-01", "REQ-02", "REQ-03", "REQ-04", "REQ-05", "REQ-06", "REQ-07", "REQ-08", "REQ-09", "REQ-10", "REQ-11"]
+invariants = ["INV-1", "INV-2", "INV-3", "INV-4", "INV-5", "INV-6", "INV-7", "INV-8", "INV-9", "INV-10", "INV-11", "INV-12", "INV-13", "INV-14"]
+after = []
+hitl = true
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Persistence and metrics"
+description = "The answer is stored on the watch, reopening the app shows it with a Change action, and a metrics screen shows demo steps and heart rate that scroll by touch and bezel. It builds on the screens and project of story 1."
+verify = "Tap a face, restart the emulator, reopen the app and see the saved answer with Change; scroll to the metrics screen with the rotary input."
+covers = ["REQ-12", "REQ-13", "REQ-14", "REQ-15", "REQ-16", "REQ-17", "REQ-18", "REQ-19", "REQ-20"]
+invariants = ["INV-1", "INV-2", "INV-3", "INV-4", "INV-5", "INV-6", "INV-7", "INV-8", "INV-9", "INV-10", "INV-11", "INV-12", "INV-13", "INV-14"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Finish"
+description = "The app carries its brand colour and provisional identity, keeps the screen on, survives the reopen, ambient and bad-data cases of story 2's stored answer, and ships with Ukrainian install instructions and a demo script. The presenter installs and rehearses it on the watch."
+verify = "The presenter installs the final APK by following the Ukrainian instructions and completes the demo scenario in 10 to 15 seconds in airplane mode."
+covers = ["REQ-21", "REQ-22", "REQ-23", "REQ-24", "REQ-25", "REQ-26", "REQ-27", "REQ-28", "REQ-29", "REQ-30"]
+okrs = ["OKR-1"]
+invariants = ["INV-1", "INV-2", "INV-3", "INV-4", "INV-5", "INV-6", "INV-7", "INV-8", "INV-9", "INV-10", "INV-11", "INV-12", "INV-13", "INV-14"]
+after = [2]
+hitl = true
+risk = "high"
+refine = true
