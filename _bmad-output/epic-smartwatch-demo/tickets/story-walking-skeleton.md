@@ -13,7 +13,7 @@ hitl: true
 risk: medium
 tracker_id: "2"
 remote: "https://github.com/oleks-m-53/intellias-smartwatch-demo/issues/2"
-tracker_status: in-progress
+tracker_status: done
 assignee: "oleks-m-53"
 ---
 

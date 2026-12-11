@@ -13,7 +13,8 @@ hitl: false
 risk: medium
 tracker_id: "3"
 remote: "https://github.com/oleks-m-53/intellias-smartwatch-demo/issues/3"
-tracker_status: backlog
+tracker_status: in-progress
+assignee: "oleks-m-53"
 ---
 
 # Persistence and metrics
@@ -62,3 +63,8 @@ Verify: Tap a face, restart the emulator, reopen the app and see the saved answe
 
 - parent — _bmad-output/epic-smartwatch-demo/epic-smartwatch-demo.md, section Requirements
 - brief — docs/brief.md, sections Demo scenario, Functional requirements, Verification and wording
+
+## Notes
+
+- 2026-12-11 — Release v1 was installed and runs on the presenter's Galaxy Watch7.
+- Decision: 2026-12-11 — The system emoji faces render acceptably on the watch, so no vector faces are needed.
