@@ -15,3 +15,4 @@ Every milestone is recorded here with the commit that reached it, so the elapsed
 | Story 1 merged: walking skeleton, first installable debug APK | 2026-12-11 09:27 | `e0dc6db` |
 | Release v1 installed and running on the presenter's Galaxy Watch7 | 2026-12-11 | release `v1` |
 | Story 2 merged: stored answer, reopen with Change, demo metrics; release v2 | 2026-12-11 13:09 | `5ac0a6f` |
+| Story 3 merged: brand colour, screen stays on, demo script; release v3 (1.0.0), all three stories built in one day | 2026-12-11 14:17 | `ded27a1` |
