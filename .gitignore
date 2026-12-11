@@ -1,3 +1,13 @@
 # BMAD skills, restored by aikit install from skills-lock.json
 /.agents/
 /.claude/skills/
+
+# Android and Gradle
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+.DS_Store
