@@ -1,6 +1,6 @@
 # Brief: Intellias smartwatch demo
 
-A very small standalone Wear OS app that the presenter opens on her own watch in front of a client and completes in 10 to 15 seconds, to show that the company builds for wearable devices. It must work every time with nothing to debug on site.
+A very small standalone Wear OS app that the presenter opens on their own watch in front of a client and completes in 10 to 15 seconds, to show that the company builds for wearable devices. It must work every time with nothing to debug on site.
 
 ## Target
 
@@ -11,7 +11,7 @@ A very small standalone Wear OS app that the presenter opens on her own watch in
 
 ## Deadlines
 
-- First installable debug build: Friday 11 December 2026 (install call with the presenter before she travels on Saturday 12 December).
+- First installable debug build: Friday 11 December 2026 (install call with the presenter before travelling on Saturday 12 December).
 - Final build: Wednesday 16 December 2026.
 - Demo: Friday 18 December 2026.
 - After 12 December the presenter installs updates herself from a Windows laptop.
@@ -22,10 +22,10 @@ Sent for approval; approval is pending, build on it as written.
 
 1. The presenter opens the app list on the watch and taps the app icon.
 2. Screen 1 asks "How do you feel today?" with three faces: good, okay, bad.
-3. She taps one face.
+3. The presenter taps one face.
 4. The answer is saved on the watch and a confirmation appears: "Thanks. Drink more water today."
-5. She scrolls or swipes to screen 2: today's steps and last heart rate.
-6. She presses the side button to return to the watch face.
+5. The presenter scrolls or swipes to screen 2: today's steps and last heart rate.
+6. The presenter presses the side button to return to the watch face.
 
 Opening the app again shows the saved answer with the confirmation and a "Change" action that returns to the question, so the demo can be rehearsed and repeated.
 
