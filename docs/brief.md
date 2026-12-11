@@ -6,7 +6,7 @@ A very small standalone Wear OS app that the presenter opens on their own watch 
 
 - Platform: Wear OS 6 (Android 16, API level 36), Samsung One UI 8 Watch.
 - Device: Samsung Galaxy Watch7, SM-L310 (round display, Bluetooth model). One physical device, owned by the presenter. Display resolution not confirmed: never hard-code pixel sizes.
-- SDK levels: compileSdk 36, targetSdk 36, minSdk 34.
+- SDK levels: compileSdk 37, targetSdk 36, minSdk 34. compileSdk was raised from 36 on 2026-12-11 because the current stable Wear Compose (1.7.2) requires it; targetSdk and minSdk are unchanged, so runtime behaviour is that of an API 36 app.
 - Application id `com.intellias.watchdemo`, app label "Intellias Demo". Both provisional until approval.
 
 ## Deadlines

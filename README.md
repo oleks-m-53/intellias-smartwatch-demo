@@ -10,4 +10,6 @@ Every milestone is recorded here with the commit that reached it, so the elapsed
 
 | Milestone | Date (UTC) | Commit |
 |---|---|---|
-| Repository created | 2026-12-09 | first commit |
+| Repository created | 2026-12-09 18:41 | `d915c73` |
+| AI Harness Kit v0.2.10 installed | 2026-12-11 08:44 | `761495d` |
+| Story 1 merged: walking skeleton, first installable debug APK | 2026-12-11 09:27 | `e0dc6db` |
