@@ -12,11 +12,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -57,15 +58,18 @@ private val faces = listOf(
 fun WatchDemoApp(store: AnswerStore) {
     // No answer shows the question; an answer shows the result list.
     // The initial value comes from the store, kept only when it names a known face, so missing,
-    // unreadable or unknown data falls back to the question. rememberSaveable keeps the current
-    // value when the activity is recreated.
-    var answer by rememberSaveable {
+    // unreadable or unknown data falls back to the question. The store is the source of truth:
+    // MainActivity gives this state a new key every time the app comes back or is recreated, so it
+    // is always rebuilt from the store.
+    var answer by remember {
         mutableStateOf(store.load()?.key?.takeIf { key -> faces.any { it.key == key } })
     }
     val face = faces.firstOrNull { it.key == answer }
 
-    MaterialTheme {
-        AppScaffold {
+    MaterialTheme(colorScheme = brandColorScheme()) {
+        // The screen stays on while the app is in the foreground, so the watch does not dim
+        // in the middle of the demo; the flag goes away with the app.
+        AppScaffold(modifier = Modifier.keepScreenOn()) {
             if (face == null) {
                 QuestionScreen(
                     onAnswer = {
@@ -74,8 +78,14 @@ fun WatchDemoApp(store: AnswerStore) {
                     },
                 )
             } else {
-                // "Change" only returns to the question; the stored answer stays until a new tap.
-                ResultScreen(face = face, onChange = { answer = null })
+                // "Change" removes the stored answer, so the next opening also shows the question.
+                ResultScreen(
+                    face = face,
+                    onChange = {
+                        store.clear()
+                        answer = null
+                    },
+                )
             }
         }
     }
@@ -91,6 +101,12 @@ fun QuestionScreen(onAnswer: (String) -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
+            Text(
+                text = stringResource(R.string.brand_header),
+                color = MaterialTheme.colorScheme.primary,
+                style = MaterialTheme.typography.labelMedium,
+            )
+            Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = stringResource(R.string.question),
                 modifier = Modifier.fillMaxWidth(0.8f),
@@ -131,6 +147,7 @@ private fun ResultScreen(face: Face, onChange: () -> Unit) {
                 // The saved answer heads the list; ListHeader keeps the first item clear of the
                 // narrow top of the round screen.
                 ListHeader(
+                    contentColor = MaterialTheme.colorScheme.primary,
                     modifier = Modifier
                         .fillMaxWidth()
                         .minimumVerticalContentPadding(
@@ -187,6 +204,7 @@ private fun ResultScreen(face: Face, onChange: () -> Unit) {
             }
             item {
                 ListHeader(
+                    contentColor = MaterialTheme.colorScheme.primary,
                     modifier = Modifier
                         .fillMaxWidth()
                         .transformedHeight(this, transformationSpec),

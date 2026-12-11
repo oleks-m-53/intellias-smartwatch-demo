@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Launcher icon colours. Screens use the default Wear Material 3 colour scheme. -->
-    <color name="ic_launcher_background">#FF1E3A5F</color>
+    <!-- PLACEHOLDER: replace with the approved brand colour.
+         The one brand colour: BrandTheme.kt derives the screen colours from it and the launcher
+         icon background uses it, so changing this value restyles the icon background and every
+         screen. The icon face stays white (ic_launcher_face), so the approved brand colour must be
+         dark enough for a white face on the launcher icon. -->
+    <color name="brand">#FF4C8DFF</color>
+
+    <color name="ic_launcher_background">@color/brand</color>
     <color name="ic_launcher_face">#FFFFFFFF</color>
 </resources>

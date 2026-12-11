@@ -34,6 +34,14 @@ class AnswerStore(context: Context) {
             .commit()
     }
 
+    /** Removes the stored answer and its date, so the next opening shows the question. */
+    fun clear() {
+        prefs.edit()
+            .remove(KEY_ANSWER)
+            .remove(KEY_DATE)
+            .commit()
+    }
+
     private companion object {
         const val PREFS_FILE = "watch_demo"
         const val KEY_ANSWER = "answer"
