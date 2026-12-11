@@ -13,7 +13,8 @@ hitl: true
 risk: high
 tracker_id: "4"
 remote: "https://github.com/oleks-m-53/intellias-smartwatch-demo/issues/4"
-tracker_status: backlog
+tracker_status: in-progress
+assignee: "oleks-m-53"
 ---
 
 # Finish
@@ -70,3 +71,6 @@ Verify: `./gradlew assembleDebug` passes, each screen runs on the Wear OS 6 (API
 
 - Open question: Wireless adb pairing with this watch, Samsung Auto Blocker during adb install, and adb on the presenter's work laptop are unverified; the install instructions must say what to do when each fails.
 - Check beyond criteria (high risk): before the final build, someone who has not built the app follows the Ukrainian instructions literally on a Windows machine against the emulator or a test device.
+- 2026-12-11: Release v2 is published.
+- 2026-12-11: The presenter's feedback on v2 (bezel scrolling, scroll position on reopen) is expected this evening and will be folded into this story's final build.
+- 2026-12-11: The Ukrainian install instructions already exist at `docs/presenter/install.uk.md`; the "install instructions" item (REQ-27, REQ-28) means reviewing that file against the final app, not writing it.
