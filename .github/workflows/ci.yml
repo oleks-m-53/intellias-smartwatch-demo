@@ -1,4 +1,7 @@
 # Checks every pull request and every push to main: the installed BMAD skills match skills-lock.json.
+# This repository is public and the kit is private, so it cannot call the kit's reusable workflow
+# (GitHub allows public callers to use public reusable workflows only); the job below runs the same
+# check inline. Move KIT_REF together with the version in skills-lock.json at every kit upgrade.
 # The app itself is not built here on purpose: every APK that goes onto the watch is built on the
 # developer's Mac with its local debug keystore (brief, constraint C8).
 name: ci
@@ -11,8 +14,31 @@ on:
 permissions:
   contents: read
 
+env:
+  KIT_REF: v0.2.10
+
 jobs:
   skills-lock:
-    uses: oleks-m-53/ai-harness-kit/.github/workflows/skills-lock.yml@v0.2.10
-    secrets:
-      kit_token: ${{ secrets.AIKIT_KIT_TOKEN }}
+    name: skills match skills-lock.json
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: oleks-m-53/ai-harness-kit
+          ref: ${{ env.KIT_REF }}
+          token: ${{ secrets.AIKIT_KIT_TOKEN }}
+          path: .aikit-lock-check
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Restore the skills from the committed lock and compare
+        env:
+          KIT_TOKEN: ${{ secrets.AIKIT_KIT_TOKEN }}
+          LOCK_DIR: .
+        run: bash "$GITHUB_WORKSPACE/.aikit-lock-check/.github/scripts/skills-lock-check.sh"
