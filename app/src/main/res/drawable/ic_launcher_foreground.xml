@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Simple smiling face inside the 72 dp safe zone of a 108 dp adaptive icon. Not a logo. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Face outline -->
+    <path
+        android:pathData="M30,54 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0"
+        android:strokeWidth="4"
+        android:strokeColor="@color/ic_launcher_face" />
+    <!-- Left eye -->
+    <path
+        android:fillColor="@color/ic_launcher_face"
+        android:pathData="M45,47 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+    <!-- Right eye -->
+    <path
+        android:fillColor="@color/ic_launcher_face"
+        android:pathData="M63,47 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+    <!-- Smile -->
+    <path
+        android:pathData="M43,59 Q54,70 65,59"
+        android:strokeLineCap="round"
+        android:strokeWidth="4"
+        android:strokeColor="@color/ic_launcher_face" />
+</vector>

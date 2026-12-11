@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Launcher icon colours. Screens use the default Wear Material 3 colour scheme. -->
+    <color name="ic_launcher_background">#FF1E3A5F</color>
+    <color name="ic_launcher_face">#FFFFFFFF</color>
+</resources>

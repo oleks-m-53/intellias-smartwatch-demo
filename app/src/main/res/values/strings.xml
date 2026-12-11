@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Intellias Demo</string>
+
+    <string name="question">How do you feel today?</string>
+
+    <string name="face_good">🙂</string>
+    <string name="face_okay">😐</string>
+    <string name="face_bad">🙁</string>
+    <string name="face_good_description">Good</string>
+    <string name="face_okay_description">Okay</string>
+    <string name="face_bad_description">Bad</string>
+
+    <string name="confirmation">Thanks. Drink more water today.</string>
+</resources>
